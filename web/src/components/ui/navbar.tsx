@@ -7,6 +7,7 @@ import { PageWrapper } from '../layout'
 
 import { withBasePath } from '@/lib/basePath'
 import { ModeToggle } from '@/components/mode-toggle'
+import { LanguageSwitcher } from '@/components/ui/language-switcher'
 import { useActiveRoute } from '@/hooks/use-active-route'
 import { useEffect, useMemo, useState } from 'react'
 
@@ -175,9 +176,10 @@ export const Navbar = (props: { tracking_id: string[] }) => {
                 <span className="nav-item-text">Join Us to Contribute</span>
               </Link>
             </li>
-            <ModeToggle />
-            <li>
-              <a href={withBasePath('/#downloads')} className="nav-btn-sm">
+            <LanguageSwitcher />
+<ModeToggle />
+<li>
+  <a href={withBasePath('/#downloads')} className="nav-btn-sm">
                 <i className="fas fa-user" aria-hidden="true"></i>
                 <span>Login / Register</span>
               </a>
@@ -245,6 +247,9 @@ export const Navbar = (props: { tracking_id: string[] }) => {
           >
             Login / Register
           </a>
+<div className="flex justify-center py-2">
+  <LanguageSwitcher />
+</div>
         </nav>
       </header>
     </>

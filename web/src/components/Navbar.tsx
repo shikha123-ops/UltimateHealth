@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PageWrapper } from "./layout";
 import { ModeToggle } from "@/components/mode-toggle";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { withBasePath } from "@/lib/basePath";
 
 const TRACKED_SECTION_IDS = ["screenshots", "features", "programs", "contact"];
@@ -122,6 +123,7 @@ export default function Navbar() {
             </Link>
           </li>
           <li className="nav-toggle-item">
+  <LanguageSwitcher />
   <ModeToggle />
 </li>
 <li style={{ display: "flex", alignItems: "center" }}>
@@ -146,7 +148,8 @@ export default function Navbar() {
         <Link href={withBasePath("/contribute")} onClick={() => setMobileMenuOpen(false)}>Join Us to Contribute</Link>
         <a href="#downloads" onClick={() => setMobileMenuOpen(false)}>Login / Register</a>
         <div style={{ display: "flex", justifyContent: "center", padding: "8px 0" }}>
-          <ModeToggle />
+          <LanguageSwitcher />
+<ModeToggle />
         </div>
       </nav>
     </header>
